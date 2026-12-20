@@ -1114,8 +1114,9 @@ setTimeout(()=>{const l=document.createElement('link');l.rel='stylesheet';l.href
     qa('#fields .fitem').forEach(function(fi){
       var ta=fi.querySelector('textarea[data-f]'); if(!ta) return;
       if(fi.querySelector('.hrow')) return;
-      var p=ta.dataset.f.split('.'); if(p.length!==4) return;
-      var it=null; try{ it=A.q[A.act].s[+p[1]].i[+p[2]] }catch(e){ return }
+      var p=ta.dataset.f.split('.'); if(p.length<4||p[p.length-1]!=='q') return;
+      var si=+p[1], ii=+p[p.length-2];
+      var it=null; try{ it=A.q[A.act].s[si].i[ii] }catch(e){ return }
       if(!it||it.k!=='e') return;
       var row=D.createElement('div'); row.className='hrow';
       row.innerHTML='<span>\u0627\u0631\u062a\u0641\u0627\u0639 \u0627\u0644\u0625\u062c\u0627\u0628\u0629</span><input type="range" min="0" max="260" step="10" value="'+(it.h||0)+'"><b>'+(it.h||0)+'px</b>';
