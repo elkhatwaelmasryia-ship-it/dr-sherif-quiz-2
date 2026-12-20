@@ -90,7 +90,7 @@ body:not(.tools) .ctl{display:none!important}
 .car{font:400 1.35em/1.6 Amiri,serif;color:var(--acd)}
 .ft{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--acc);margin-top:1em;padding-top:.6em;font:600 1.4em var(--hf);letter-spacing:.14em;text-transform:uppercase;color:var(--pri)}
 .ft span:last-child{font:700 .8em var(--bf);letter-spacing:.25em}
-.pwby{margin-top:.5em;padding-top:.35em;text-align:center;font:600 8.5px/1.45 Cairo,system-ui,sans-serif;letter-spacing:.04em;color:var(--pri);opacity:.55}
+.pwby{margin-top:.5em;padding-top:.35em;text-align:center;font:600 6.5px/1.45 system-ui,-apple-system,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--pri);opacity:.5}
 .pwby span{display:inline-block;margin-inline-start:.45em;font-size:8px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
 .q .bar{position:absolute;right:0;top:-34px;display:none;gap:4px;background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:3px;z-index:6;font:12px system-ui;box-shadow:0 2px 10px rgba(0,0,0,.14)}
 .q:hover .bar,.q:focus-within .bar{display:flex}
@@ -268,6 +268,20 @@ html,body{background:none}:root{padding:0}
 #xseprow{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:12px;cursor:pointer}
 body.seqp #sheets .q + .q{border-top:1px solid rgba(0,0,0,.16);margin-top:9px;padding-top:9px}
 @media print{.stk .rstk,.hrow{display:none!important}}
+
+/* panel height: smooth + arrows */
+@media(max-width:899px){
+  #panel{transition:height .26s cubic-bezier(.32,.72,0,1)!important;will-change:height}
+}
+#x12sz{margin-inline-start:auto;display:flex;gap:4px;align-items:center}
+#x12sz button{border:1px solid var(--bd);background:var(--pn);color:var(--tx);width:26px;height:24px;border-radius:7px;
+  font:600 12px/1 system-ui;cursor:pointer;padding:0;transition:background .16s ease,border-color .16s ease,transform .12s ease}
+#x12sz button:active{transform:scale(.94)}
+@media(min-width:900px){#x12sz{display:none}}
+html{-webkit-tap-highlight-color:transparent}
+button,.b,.bt,.chip,.tp button{transition:background .18s ease,color .18s ease,border-color .18s ease,transform .12s ease,opacity .18s ease}
+button:active{transform:scale(.985)}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
 </style>
 </head>
@@ -508,7 +522,7 @@ if(t.clp==='top')x+=clh;
 Q.s.forEach((sec,si)=>{x+=`<div class="sec"><div class="sth">${ed(`s.${si}.t`,sec.t,'st')}<div class="ctl bar2">${bt('addq','+ Question',qi,si)}${bt('dels','Delete section',qi,si)}</div></div>`;sec.i.forEach((it,ii)=>{n++;x+=item(qi,si,ii,n)});x+='</div>'});
 x+='<div class="bot">';if(t.clp!=='top')x+=clh;
 if(v('ft'))x+=`<div class="ft">${ed('f.l',Q.f.l)}${ed('f.r',Q.f.r)}</div>`;
-x+='<div class="pwby" dir="rtl">أكاديمية الخطوة المصرية<span>Al Khatwa Academy</span></div>';
+x+='<div class="pwby" dir="ltr">Khatwa Academy</div>';
 return x+'</div>'+Q.k.map((s,i)=>stk(s,i,qi)).join('')+'</div>'}
 function T(){$$('.sheet').forEach(el=>{const t=A.q[+el.dataset.q].t,e=el.style,tp=TPL[t.tpl]||TPL.royal,bn=t.bn||t.pri,nc=t.nc||(t.ns==='plain'?mx(t.acc,'#000000',.6):t.acc);
 el.dataset.tpl=t.tpl;el.dataset.ns=t.ns;
@@ -1143,6 +1157,22 @@ setTimeout(()=>{const l=document.createElement('link');l.rel='stylesheet';l.href
     tp.appendChild(row);
   }
   setInterval(sepToggle,1200);
+
+  /* D. panel up/down arrows (mobile sheet) */
+  function sizeCtl(){
+    var p=document.getElementById('panel'); if(!p) return;
+    var tabs=p.querySelector('.tabs'); if(!tabs||tabs.querySelector('#x12sz')) return;
+    var wrap=D.createElement('span'); wrap.id='x12sz';
+    wrap.innerHTML='<button type="button" aria-label="Up">\u2303</button><button type="button" aria-label="Down">\u2304</button>';
+    var b=wrap.querySelectorAll('button'), up=b[0], dn=b[1];
+    function getH(){ var v=parseFloat(getComputedStyle(p).height); return v/window.innerHeight*100 }
+    function setH(v){ v=Math.max(16,Math.min(92,v)); D.documentElement.style.setProperty('--dh', v+'vh'); try{ localStorage.setItem('x12dh',String(Math.round(v))) }catch(e){} }
+    up.onclick=function(e){ e.preventDefault(); setH(getH()+8) };
+    dn.onclick=function(e){ e.preventDefault(); setH(getH()-8) };
+    tabs.appendChild(wrap);
+  }
+  try{ var sv=localStorage.getItem('x12dh'); if(sv) D.documentElement.style.setProperty('--dh', sv+'vh') }catch(e){}
+  setInterval(sizeCtl,1000);
 })();
 
 </script>
