@@ -531,7 +531,7 @@ if(t.clp==='top')x+=clh;
 x+='<div class="body">';Q.s.forEach((sec,si)=>{x+=`<div class="sec"><div class="sth">${ed(`s.${si}.t`,sec.t,'st')}<div class="ctl bar2">${bt('addq','+ Question',qi,si)}${bt('dels','Delete section',qi,si)}</div></div>`;sec.i.forEach((it,ii)=>{n++;x+=item(qi,si,ii,n)});x+='</div>'});x+='</div>';
 x+='<div class="bot">';if(t.clp!=='top')x+=clh;
 if(v('ft'))x+=`<div class="ft">${ed('f.l',Q.f.l)}${ed('f.r',Q.f.r)}</div>`;
-x+='<div class="pwby" dir="ltr">Khatwa Academy</div>';
+x+='<div class="pwby" dir="ltr">POWERED BY KHOTWA ACADEMY</div>';
 return x+'</div>'+Q.k.map((s,i)=>stk(s,i,qi)).join('')+'</div>'}
 function T(){$$('.sheet').forEach(el=>{const t=A.q[+el.dataset.q].t,e=el.style,tp=TPL[t.tpl]||TPL.royal,bn=t.bn||t.pri,nc=t.nc||(t.ns==='plain'?mx(t.acc,'#000000',.6):t.acc);
 el.dataset.tpl=t.tpl;el.dataset.ns=t.ns;
@@ -1448,6 +1448,85 @@ W.addEventListener('scroll',function(){ if(target&&!busy) place() },true);
 W.addEventListener('resize',function(){ if(target&&!busy) place() });
 setTimeout(function(){applyLocks();clampAll()},1200);
 setTimeout(function(){applyLocks();clampAll()},3000);
+})();
+</script>
+
+<style>
+body.nofoot .pwby{display:none!important}
+#footrow{display:block;width:100%;text-align:start;margin:10px 0 2px;padding:9px 11px;border:1px solid rgba(128,128,128,.26);border-radius:11px;background:transparent;color:inherit;opacity:.6;font:500 11.5px/1.25 system-ui;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#footrow:active{opacity:.95}
+#footrow b{font-weight:700;opacity:1}
+#fmodal{position:fixed;inset:0;z-index:2147483500;display:none;align-items:center;justify-content:center;background:rgba(8,10,12,.58);padding:20px}
+#fmodal.on{display:flex}
+#fmodal .fcard{width:100%;max-width:320px;background:#15171a;color:#fff;border-radius:18px;padding:18px 16px 14px;box-shadow:0 24px 60px rgba(0,0,0,.5);font:500 13px/1.4 system-ui,-apple-system,sans-serif;direction:ltr;text-align:left}
+#fmodal h4{margin:0 0 4px;font:600 14px/1.3 system-ui,-apple-system,sans-serif}
+#fmodal p{margin:0 0 12px;font-size:11.5px;opacity:.6}
+#fmodal input{width:100%;box-sizing:border-box;background:#0e1012;border:1px solid rgba(255,255,255,.14);border-radius:11px;color:#fff;padding:11px 12px;font:600 16px/1 system-ui;letter-spacing:.28em;text-align:center}
+#fmodal .frow{display:flex;gap:8px;margin-top:12px}
+#fmodal button{flex:1;border:0;border-radius:11px;padding:11px 12px;font:600 13px/1 system-ui;cursor:pointer}
+#fmodal .ok{background:#C08B4A;color:#17110a}
+#fmodal .no{background:rgba(255,255,255,.1);color:#fff}
+#fmodal .err{color:#ff9b9b;font-size:11px;margin-top:8px;min-height:14px}
+@media print{#footrow,#fmodal{display:none!important}}
+</style>
+<div id="fmodal" aria-hidden="true">
+<div class="fcard">
+<h4>Footer line</h4>
+<p>Enter the password to hide or show the academy line.</p>
+<input id="fpw" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••••" aria-label="Password">
+<div class="err" id="ferr"></div>
+<div class="frow"><button type="button" class="no" id="fno">Cancel</button><button type="button" class="ok" id="fok">OK</button></div>
+</div>
+</div>
+<script>
+(function(){
+var D=document, PW='20102010', last='';
+function q(s,r){return (r||D).querySelector(s)}
+function persist(){try{save()}catch(e){}}
+function label(){
+  var b=q('#footrow'); if(!b) return;
+  var on=true; try{ on=(A.foot!==0) }catch(e){}
+  var t='Footer line: '+(on?'On':'Off');
+  if(t!==last){ last=t; b.innerHTML='Footer line: <b>'+(on?'On':'Off')+'</b>' }
+}
+function apply(){ try{ D.body.classList.toggle('nofoot', A.foot===0) }catch(e){} label() }
+function open(){
+  var m=q('#fmodal'); if(!m) return;
+  m.classList.add('on'); m.setAttribute('aria-hidden','false');
+  var i=q('#fpw'); i.value=''; q('#ferr').textContent='';
+  setTimeout(function(){ try{i.focus()}catch(e){} },60);
+}
+function close(){ var m=q('#fmodal'); if(!m) return; m.classList.remove('on'); m.setAttribute('aria-hidden','true'); var i=q('#fpw'); if(i) i.value='' }
+function submit(){
+  var v=(q('#fpw').value||'').trim();
+  if(v!==PW){ q('#ferr').textContent='Wrong password'; q('#fpw').value=''; return }
+  try{ A.foot=(A.foot===0)?1:0 }catch(e){}
+  persist(); apply(); close();
+}
+function inject(){
+  var tp=q('.tp[data-tp="4"]'); if(!tp) return;
+  if(tp.querySelector('#footrow')) return;
+  var b=D.createElement('button'); b.type='button'; b.id='footrow';
+  b.innerHTML='Footer line: <b>On</b>';
+  b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); open() });
+  tp.appendChild(b);
+  label();
+}
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t&&t.id==='fok'){ e.preventDefault(); submit(); return }
+  if(t&&t.id==='fno'){ e.preventDefault(); close(); return }
+  var m=q('#fmodal');
+  if(m&&m.classList.contains('on')&&t===m){ close() }
+},true);
+document.addEventListener('keydown',function(e){
+  var m=q('#fmodal'); if(!m||!m.classList.contains('on')) return;
+  if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); submit() }
+  else if(e.key==='Escape'){ e.preventDefault(); close() }
+},true);
+setInterval(inject,700);
+setInterval(apply,900);
+setTimeout(apply,400); setTimeout(apply,1500);
 })();
 </script>
 </body>
